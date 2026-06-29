@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyber Escape Room</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<!-- START SCREEN -->
+<div id="startScreen" class="screen">
+<h1 class="glitchTitle">CYBER ESCAPE ROOM</h1>
+
+  <p class="subtitle">
+    A dangerous virus has locked the system.<br>
+    Complete all 5 challenges to escape.
+  </p>
+
+  <button id="startButton">START MISSION</button>
+</div>
+
+<!-- CHALLENGES -->
+<!-- CHALLENGE 1 -->
+<div id="challenge1" class="screen hidden">
+
+   <h1 class="gli1tch">SECURITY NODE 01 / 09</h1>
+
+    <p class="subtitle">
+        <span style="color:#00ff66;">STATUS:</span> ENCRYPTED FILE DETECTED
+        <br><br>
+        Decode the following hexadecimal values into ASCII.
+        <br>
+        The recovered word will be your voice password.
+    </p>
+
+    <div class="terminalBox">
+
+        <p>> Incoming encrypted message...</p>
+
+        <div class="hexCode">
+            42&nbsp;49&nbsp;4E&nbsp;41&nbsp;52&nbsp;59
+        </div>
+
+    </div>
+
+    <br><br>
+<button id="listenButton" onclick="startVoiceScan()">
+    START VOICE SCAN
+</button>
+
+START VOICE SCAN
+
+</button>
+
+    <br><br>
+
+    <p id="status">
+        🎤 Microphone inactive
+    </p>
+
+</div>
+<div id="challenge2" class="screen hidden">
+
+    <h1>SECURITY NODE 02 / 09</h1>
+
+    <p class="subtitle">
+
+        FIREWALL AUTHENTICATION
+
+       <p class="firewallText">
+The firewall requires a decimal authentication code.
+<br><br>
+Convert the binary value below into decimal.
+</p>
+
+    <div class="terminalBox">
+
+        <p>> Binary Authentication Code</p>
+
+        <div class="hexCode">
+
+            00001010
+
+        </div>
+
+    </div>
+
+    <br>
+
+    <p class="subtitle">
+
+        Show fingers to display the decimal value.
+
+    </p>
+
+    <button id="poseButton">
+
+        START CAMERA
+
+    </button>
+
+    <br><br>
+
+    <p id="poseStatus">
+
+        📷 Camera inactive
+
+    </p>
+
+</div>
+<div id="challenge3" class="screen hidden">
+
+   <h1 class="nodeGlitch">SECURITY NODE 03 / 09</h1>
+
+<p class="deviceText">
+DEVICE AUTHENTICATION
+<br><br>
+Your security token has been disconnected.
+<br>
+Present your authorised mobile device to the scanner.
+<br>
+Only verified devices can restore the operating system.
+</p>
+
+    <div class="terminalBox">
+
+        <p>> Device Scan Required</p>
+
+        <br>
+
+        <div class="hexCode">
+
+            MOBILE PHONE
+
+        </div>
+
+    </div>
+
+    <br>
+
+    <button id="imageButton">
+
+        START DEVICE SCAN
+
+    </button>
+
+    <br><br>
+
+    <p id="imageStatus">
+
+        📷 Camera inactive
+
+    </p>
+
+</div>
+<<div id="challenge4" class="screen hidden">
+
+    <h1>SECURITY NODE 04 / 09</h1>
+
+    <p class="subtitle">
+
+        PHISHING INVESTIGATION
+
+        <br><br>
+
+        Three emails are phishing attempts.
+
+        Click the genuine email to continue.
+
+    </p>
+
+    <div class="email correct" onclick="correctEmail()">
+
+        <strong>IT Support</strong><br>
+
+        Scheduled maintenance will take place this weekend.
+        Please save your work before Friday at 5 PM.
+
+    </div>
+
+    <div class="email" onclick="wrongEmail(this)">
+
+        <strong>PayPal Security</strong><br>
+
+        Your account has been suspended.
+        Click here immediately to verify your identity.
+
+    </div>
+
+    <div class="email" onclick="wrongEmail(this)">
+
+        <strong>Netflix Billing</strong><br>
+
+        Payment failed.
+        Confirm your card details within 24 hours.
+
+    </div>
+
+    <div class="email" onclick="wrongEmail(this)">
+
+        <strong>University Admin</strong><br>
+
+        Your student account has been locked.
+        Login using the secure link below.
+
+    </div>
+
+    <br>
+
+    <p id="emailStatus">
+
+        Awaiting selection...
+
+    </p>
+
+</div>
+
+
+<div id="challenge9" class="screen hidden">
+
+    <h1>SECURITY NODE 09 / 09</h1>
+
+    <p class="subtitle">
+
+        FINAL SYSTEM RESTORATION
+
+        <br><br>
+
+        Complete all three authentication stages
+        to restore the operating system.
+
+    </p>
+
+    <div class="terminalBox">
+
+        <p>> Restoration Progress</p>
+
+        <br>
+
+        <p id="voiceCheck">
+            🎤 Voice Authentication : ❌ Pending
+        </p>
+
+        <p id="poseCheck">
+            ✋ Pose Authentication : ❌ Pending
+        </p>
+
+        <p id="deviceCheck">
+            📱 Device Authentication : ❌ Pending
+        </p>
+
+    </div>
+
+    <br>
+
+    <button id="finalStart">
+
+        BEGIN RESTORATION
+
+    </button>
+
+    <br><br>
+
+    <p id="finalStatus">
+
+        Awaiting authentication...
+
+    </p>
+
+</div>
+
+
+
+<script src="script.js"></script>
+
+<p id="boot"></p>
+
+
+<div id="challenge6" class="screen hidden">
+
+  <h1>SECURITY NODE 06 / 09</h1>
+
+  <p class="subtitle">
+    LOGIN ANALYSIS<br><br>
+    One of these passwords is the most secure.<br>
+    Click the strongest option.
+  </p>
+
+  <div class="email" onclick="wrongEmail(this)">
+    <strong>admin123</strong><br>
+    Simple password used across systems.
+  </div>
+
+  <div class="email correct" onclick="correctPassword(this)">
+    <strong>Tr0ub4dor&2026!</strong><br>
+    High entropy secure password.
+  </div>
+
+  <div class="email" onclick="wrongEmail(this)">
+    <strong>password</strong><br>
+    Common weak password.
+  </div>
+
+  <div class="email" onclick="wrongEmail(this)">
+    <strong>qwertyuiop</strong><br>
+    Keyboard pattern detected.
+  </div>
+
+  <p id="passwordStatus">Awaiting selection...</p>
+
+</div>
+
+
+
+
+
+<div id="challenge7" class="screen hidden">
+
+  <h1>SECURITY NODE 07 / 09</h1>
+
+  <p class="subtitle">
+    DEVICE SECURITY<br><br>
+    One USB device is safe. Click the legitimate one.
+  </p>
+
+  <div class="email" onclick="wrongUSB(this)">
+    <strong>Free_Games.exe</strong><br>
+    Unknown executable file.
+  </div>
+
+  <div class="email" onclick="wrongUSB(this)">
+    <strong>System_Update.bat</strong><br>
+    Suspicious batch script.
+  </div>
+
+  <div class="email correct" onclick="correctUSB(this)">
+    <strong>Work_Files_Backup.zip</strong><br>
+    Verified encrypted backup.
+  </div>
+
+  <div class="email" onclick="wrongUSB(this)">
+    <strong>Click_Me_Quickly.exe</strong><br>
+    High risk malware.
+  </div>
+
+  <p id="usbStatus">Scanning USB devices...</p>
+
+</div>
+
+
+
+
+
+<div id="challenge8" class="screen hidden">
+
+  <h1>SECURITY NODE 08 / 09</h1>
+
+  <p class="subtitle">
+    WEB SECURITY<br><br>
+    One website is legitimate. Select it.
+  </p>
+
+  <div class="email" onclick="wrongWebsite(this)">
+    <strong>secure-login-paypaI.com</strong><br>
+    Suspicious spelling detected.
+  </div>
+
+  <div class="email correct" onclick="correctWebsite(this)">
+    <strong>paypal.com</strong><br>
+    Official domain.
+  </div>
+
+  <div class="email" onclick="wrongWebsite(this)">
+    <strong>paypal-security-login.net</strong><br>
+    Fake phishing domain.
+  </div>
+
+  <div class="email" onclick="wrongWebsite(this)">
+    <strong>paypa1-login.co</strong><br>
+    Character substitution attack.
+  </div>
+
+  <p id="webStatus">Checking domain integrity...</p>
+
+</div>
+
+
+
+<div id="challenge5" class="screen hidden">
+
+  <h1>SECURITY NODE 05 / 09</h1>
+
+  <p class="subtitle">
+    FINAL ANALYSIS<br><br>
+    Which action restores system safety?
+  </p>
+
+  <div class="email" onclick="wrongFinal(this)">
+    <strong>Disable firewall</strong><br>
+    Removes protection layers.
+  </div>
+
+  <div class="email" onclick="wrongFinal(this)">
+    <strong>Open all ports</strong><br>
+    Increases attack surface.
+  </div>
+
+  <div class="email correct" onclick="correctFinal(this)">
+    <strong>Re-enable firewall & scan system</strong><br>
+    Restores system integrity.
+  </div>
+
+  <div class="email" onclick="wrongFinal(this)">
+    <strong>Delete system logs</strong><br>
+    Removes trace evidence.
+  </div>
+
+  <p id="finalPuzzleStatus">Awaiting decision...</p>
+
+</div>
+
+
+
+</body>
+
+</html>
+
+/ <!-- VICTORY -->
+<div id="victoryScreen" class="screen hidden">
+
+  <div class="terminalBox">
+
+    <p id="line1"></p>
+    <p id="line2"></p>
+    <p id="line3"></p>
+    <p id="line4"></p>
+    <p id="line5"></p>
+
+    <br>
+
+    <p id="finalBanner"></p>
+
+  </div>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.3.1/dist/tf.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/speech-commands@0.4.0/dist/speech-commands.min.js"></script>
+<script src="script.js"></script>
+
+<p id="boot"></p> */

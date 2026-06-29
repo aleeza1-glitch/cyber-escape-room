@@ -1,0 +1,438 @@
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: 'Share Tech Mono', monospace;
+
+  /* darker background */
+  background: #000a09;
+}
+
+/* MATRIX */
+#matrix {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+}
+
+/* CENTER */
+#startScreen {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+/*  TITLE */
+h1 {
+  font-size: 80px;
+  color: #30ff3ec2;
+  margin: 0 0 20px 0;
+  letter-spacing: 3px;
+}
+
+/* SUBTITLE */
+.glitchsubtitle {
+  font-size: 19px;
+  color: #00dd66;
+  margin-bottom: 40px;
+  line-height: 1.6;
+  font-weight: 600;
+}
+
+/* START MISSION */
+button {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 22px;
+  font-weight: 700; /* makes it bolder */
+
+  padding: 16px 45px;
+
+  background: transparent;
+  border: 3px solid #00ff66;  /* thick border */
+  color: #00ff66;
+
+  cursor: pointer;
+  letter-spacing: 3px;
+
+  text-transform: uppercase;
+
+  box-shadow: 0 0 10px rgba(4, 255, 0, 0.25);
+  transition: 0.2s;
+}
+
+button:hover {
+  background: #00ff22;
+  color: #040100;
+  transform: scale(1.05);
+}
+/* SCREEN SYSTEM (5 levels) */
+.screen {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: #00ff66;
+}
+
+/* hides challenges */
+.hidden {
+  display: none;
+}
+/* TERMINAL BOX */
+
+.terminalBox{
+
+    width:700px;
+    max-width:90vw;
+
+    margin:auto;
+
+    padding:30px;
+
+    border:2px solid #00ff66;
+
+    background:rgba(0,20,0,0.45);
+
+    box-shadow:0 0 25px rgba(0,255,80,.18);
+
+}
+
+.terminalBox p{
+
+    margin:0 0 20px 0;
+
+    color:#00ff88;
+
+}
+
+.hexCode{
+
+    font-size:42px;
+
+    letter-spacing:8px;
+
+    color:white;
+
+    font-weight:bold;
+
+    margin-top:20px;
+
+}
+
+#status{
+
+    font-size:22px;
+
+    color:#00ff66;
+
+}
+.email{
+
+    width:700px;
+
+    max-width:90vw;
+
+    margin:15px auto;
+
+    padding:20px;
+
+    border:2px solid #00ff66;
+
+    cursor:pointer;
+
+    transition:.2s;
+
+    background:rgba(0,20,0,.35);
+
+}
+
+.email:hover{
+
+    background:#00ff22;
+
+    color:black;
+
+}
+
+#voiceCheck,
+#poseCheck,
+#deviceCheck{
+
+    font-size:24px;
+
+    margin:20px;
+
+}
+
+
+#victoryScreen .terminalBox {
+  text-align: left;
+  font-size: 20px;
+  color: #00ff66;
+  line-height: 1.6;
+}
+
+.screen {
+  opacity: 1;
+  transition: opacity 0.4s ease;
+}
+
+.hidden {
+  display: none;
+  opacity: 0;
+}
+button:active {
+  transform: scale(0.95);
+}
+#victoryScreen {
+  text-shadow: 0 0 10px #00ff66;
+}
+
+.mainTitle {
+  position: relative;
+  text-shadow: 2px 0 #00ff66, -2px 0 #008833;
+  animation: flicker 2s infinite;
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.85; }
+}
+
+@keyframes flash {
+  0% { filter: brightness(1); }
+  50% { filter: brightness(2) contrast(1.5); }
+  100% { filter: brightness(1); }
+}
+
+.flash {
+  animation: flash 0.3s ease 3;
+}
+
+
+
+#victoryScreen .terminalBox {
+  text-shadow: 0 0 8px #00ff66;
+  box-shadow: 0 0 30px rgba(0, 255, 80, 0.2);
+}
+
+@keyframes pulseGlow {
+  0% { box-shadow: 0 0 10px #00ff66; }
+  50% { box-shadow: 0 0 40px #00ff66; }
+  100% { box-shadow: 0 0 10px #00ff66; }
+}
+
+#victoryScreen .terminalBox {
+  animation: pulseGlow 1.5s infinite;
+}
+
+@keyframes pulseGlow {
+  0% { box-shadow: 0 0 10px #00ff66; }
+  50% { box-shadow: 0 0 40px #00ff66; }
+  100% { box-shadow: 0 0 10px #00ff66; }
+}
+
+#victoryScreen .terminalBox {
+  animation: pulseGlow 1.5s infinite;
+}
+
+
+.glitchTitle {
+  position: relative;
+  color: #00ff66;
+  animation: titleGlitch 0.3s infinite;
+  text-shadow: 2px 0 red, -2px 0 blue;
+}
+
+@keyframes titleGlitch {
+  0%   { transform: translate(0, 0); }
+  25%  { transform: translate(-1px, 1px); }
+  50%  { transform: translate(1px, -1px); }
+  75%  { transform: translate(-1px, -1px); }
+  100% { transform: translate(0, 0); }
+}
+.gli1tch {
+  position: relative;
+  color: #00ff66;
+  animation: nodeGlitch 0.25s infinite;
+  text-shadow: 2px 0 red, -2px 0 blue;
+}
+
+@keyframes nodeGlitch {
+  0%   { transform: translate(0, 0); }
+  20%  { transform: translate(-1px, 1px); }
+  40%  { transform: translate(1px, -1px); }
+  60%  { transform: translate(-1px, 0px); }
+  80%  { transform: translate(1px, 1px); }
+  100% { transform: translate(0, 0); }
+}
+
+.glitchTitle {
+  position: relative;
+  color: #00ff66;
+  text-shadow: 2px 0 red, -2px 0 blue;
+  animation: blinkGlitch 2s infinite;
+}
+
+@keyframes blinkGlitch {
+
+  0% {
+    opacity: 1;
+  }
+
+  /* disappear for a moment */
+  10% {
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  30% {
+    opacity: 1;
+  }
+
+  40% {
+    opacity: 1;
+  }
+
+  /* second disappear */
+  55% {
+    opacity: 0;
+  }
+
+  65% {
+    opacity: 0;
+  }
+
+  75% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+.firewallText {
+  color: #00ff66;
+  font-weight: bold;
+  letter-spacing: 1px;
+  animation: fwFlicker 1.8s infinite;
+  position: relative;
+}
+
+@keyframes fwFlicker {
+  0%   { opacity: 1; transform: translate(0px, 0px); }
+  10%  { opacity: 0.6; transform: translate(-1px, 1px); }
+  20%  { opacity: 1; }
+  40%  { opacity: 0.8; }
+  60%  { opacity: 1; transform: translate(1px, -1px); }
+  80%  { opacity: 0.7; }
+  100% { opacity: 1; transform: translate(0px, 0px); }
+}
+.firewallText {
+  text-shadow: 0 0 5px #00ff66;
+}
+
+.nodeGlitch {
+  color: #00ff66;
+  animation: nodeShake 1.5s infinite;
+  text-shadow: 2px 0 red, -2px 0 blue;
+}
+
+@keyframes nodeShake {
+  0% { transform: translate(0px, 0px); opacity: 1; }
+  20% { transform: translate(-2px, 1px); }
+  40% { transform: translate(2px, -1px); }
+  60% { transform: translate(-1px, -1px); opacity: 0.85; }
+  80% { transform: translate(1px, 1px); }
+  100% { transform: translate(0px, 0px); opacity: 1; }
+}
+
+.deviceText {
+  color: #00ff66;
+  font-weight: bold;
+  letter-spacing: 1px;
+  animation: deviceFlicker 2s infinite;
+}
+
+@keyframes deviceFlicker {
+  0% { opacity: 1; }
+  25% { opacity: 0.7; }
+  50% { opacity: 1; }
+  75% { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+
+.email {
+    width: 700px;
+    max-width: 90vw;
+    margin: 15px auto;
+    padding: 20px;
+
+    border: 1px solid #00ff66;
+    background: rgba(0, 20, 0, 0.35);
+
+    cursor: pointer;
+
+    color: #00ff66;
+
+    transition: 0.2s;
+    position: relative;
+    overflow: hidden;
+}
+
+/* hover scan effect */
+.email:hover {
+    background: rgba(0, 255, 80, 0.15);
+    box-shadow: 0 0 20px rgba(0, 255, 80, 0.3);
+    transform: scale(1.02);
+}
+
+/* correct email highlight */
+.email.correct:hover {
+    border: 2px solid #00ff66;
+}
+
+/* wrong email glitch effect when clicked */
+.email.wrong {
+    animation: shakeRed 0.3s 3;
+    border: 2px solid red;
+    color: red;
+}
+
+@keyframes shakeRed {
+    0% { transform: translate(0px, 0px); }
+    25% { transform: translate(-3px, 2px); }
+    50% { transform: translate(3px, -2px); }
+    75% { transform: translate(-2px, -1px); }
+    100% { transform: translate(0px, 0px); }
+}
+
+#voiceCheck, #poseCheck, #deviceCheck {
+    font-size: 20px;
+    margin: 10px 0;
+    color: #00ff66;
+    transition: 0.3s;
+}
+
+/* when updated */
+.verified {
+    color: #00ff66;
+    text-shadow: 0 0 10px #00ff66;
+    transform: scale(1.05);
+}
+
+#victoryScreen .terminalBox {
+    text-align: left;
+    font-size: 18px;
+    color: #00ff66;
+    text-shadow: 0 0 5px #00ff66;
+}
